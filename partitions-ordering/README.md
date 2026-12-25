@@ -35,3 +35,20 @@ Not run end to end: this folder needs Docker for the single-node Kafka broker, w
 
 - When events are independent and order does not matter, use no key and let the producer spread records evenly.
 - When you need one total order across all keys, a single partition is the only option, and it limits throughput.
+
+## Requirements
+
+- Java 21 and Maven 3.8 or newer
+- Dependencies (declared in `pom.xml`): `kafka-clients` 3.8.0
+- Docker with Compose v2; the stack exposes Kafka on `localhost:9092`
+
+## Files
+
+- `README.md`
+- `compose.yaml`
+- `pom.xml`
+- `src/main/java/lab/kafka/Main.java`
+
+## See also
+
+- [Back to the repository overview](../README.md)

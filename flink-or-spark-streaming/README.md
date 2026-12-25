@@ -32,3 +32,19 @@ This was run: the command above printed the line shown. The input is five hard-c
 
 - When the processing fits a Kafka Streams topology and you do not want to run a separate cluster, see `kafka-streams`.
 - When you need a durable production job, this single-process setup has no checkpointing or deployment configuration.
+
+## Requirements
+
+- Java 21 and Maven 3.8 or newer
+- Dependencies (declared in `pom.xml`): `flink-streaming-java` and `flink-clients` 1.20.0
+- No Docker or broker needed
+
+## Files
+
+- `README.md`
+- `pom.xml`
+- `src/main/java/lab/kafka/Main.java`
+
+## See also
+
+- [Back to the repository overview](../README.md)

@@ -33,3 +33,19 @@ This was run: the command above printed the line shown. It uses `TopologyTestDri
 
 - When the logic is a simple stateless transform, a plain consumer and producer is less to operate.
 - When the team already runs Flink or Spark for stream processing, a second engine adds overhead.
+
+## Requirements
+
+- Java 21 and Maven 3.8 or newer
+- Dependencies (declared in `pom.xml`): `kafka-streams` and `kafka-streams-test-utils` 3.8.0
+- No Docker or broker needed
+
+## Files
+
+- `README.md`
+- `pom.xml`
+- `src/main/java/lab/kafka/Main.java`
+
+## See also
+
+- [Back to the repository overview](../README.md)

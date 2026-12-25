@@ -35,3 +35,20 @@ Not run end to end: this folder needs Docker for the Kafka broker, which was not
 
 - When the consumer's work is idempotent (for example an upsert by key), at-least-once delivery with a deduplicating write is simpler and cheaper.
 - When the output goes to an external system, use an outbox or an idempotent sink instead.
+
+## Requirements
+
+- Java 21 and Maven 3.8 or newer
+- Dependencies (declared in `pom.xml`): `kafka-clients` 3.8.0
+- Docker with Compose v2; the stack exposes Kafka on `localhost:9092`
+
+## Files
+
+- `README.md`
+- `compose.yaml`
+- `pom.xml`
+- `src/main/java/lab/kafka/Main.java`
+
+## See also
+
+- [Back to the repository overview](../README.md)

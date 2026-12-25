@@ -35,3 +35,20 @@ Not run end to end: this folder needs Docker for the Kafka broker, which was not
 
 - When a failure is transient and affects everything (a database outage), pause the consumer instead of moving every record to the DLQ.
 - When ordering per key matters, because a record parked in retry lets later records for the same key overtake it.
+
+## Requirements
+
+- Java 21 and Maven 3.8 or newer
+- Dependencies (declared in `pom.xml`): `kafka-clients` 3.8.0
+- Docker with Compose v2; the stack exposes Kafka on `localhost:9092`
+
+## Files
+
+- `README.md`
+- `compose.yaml`
+- `pom.xml`
+- `src/main/java/lab/kafka/Main.java`
+
+## See also
+
+- [Back to the repository overview](../README.md)

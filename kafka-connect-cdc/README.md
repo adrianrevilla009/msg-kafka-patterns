@@ -34,3 +34,25 @@ Not run end to end: this folder needs Docker and pulls Kafka, Postgres and Debez
 
 - When the service can publish its own domain events, an outbox is a better contract than raw table changes.
 - For small, infrequent syncs, a scheduled query is simpler than running Connect and a replication slot.
+
+## Requirements
+
+- Docker with Compose v2 and `curl`; no Java or Maven is needed
+- Free port `8083` (Kafka Connect REST API) on the host
+
+## Files
+
+- `compose.yaml`: Kafka (`apache/kafka:3.8.0`), Postgres (`postgres:16.4`) and Debezium Connect (`quay.io/debezium/connect:2.7.3.Final`)
+- `init.sql`: creates the `orders` table and the two seed rows
+- `source.json`: Debezium `PostgresConnector` definition
+- `sink.json`: `FileStreamSinkConnector` definition
+- `verify.sh`: starts the stack, registers both connectors, inserts a row and polls the sink file
+
+## Inspect it by hand
+
+After `docker compose up -d --wait` and registering the connectors, `curl localhost:8083/connectors` lists them and `curl localhost:8083/connectors/orders-source/status` shows the state of the source.
+
+## See also
+
+- [Back to the repository overview](../README.md)
+

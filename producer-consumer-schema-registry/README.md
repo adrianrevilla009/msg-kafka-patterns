@@ -34,3 +34,20 @@ Not run end to end: this folder needs Docker (Kafka plus Schema Registry), which
 
 - When all producers and consumers ship together and nothing is stored long term, plain JSON with a version field is simpler.
 - When you need non-Avro formats, use the Registry's Protobuf or JSON Schema serializers instead of this setup.
+
+## Requirements
+
+- Java 21 and Maven 3.8 or newer
+- Dependencies (declared in `pom.xml`): `kafka-clients` 3.8.0, `kafka-avro-serializer` 7.7.1, `avro` 1.11.3
+- Docker with Compose v2; the stack exposes Kafka on `localhost:9092`, Schema Registry on `localhost:8081`
+
+## Files
+
+- `README.md`
+- `compose.yaml`
+- `pom.xml`
+- `src/main/java/lab/kafka/Main.java`
+
+## See also
+
+- [Back to the repository overview](../README.md)

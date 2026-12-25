@@ -35,3 +35,20 @@ Not run end to end: this folder needs Docker for the Kafka broker, which was not
 
 - When you need history of each change, use a normal retention topic.
 - When you need queries beyond lookup by key, load the topic into a database or use a Kafka Streams state store.
+
+## Requirements
+
+- Java 21 and Maven 3.8 or newer
+- Dependencies (declared in `pom.xml`): `kafka-clients` 3.8.0
+- Docker with Compose v2; the stack exposes Kafka on `localhost:9092`
+
+## Files
+
+- `README.md`
+- `compose.yaml`
+- `pom.xml`
+- `src/main/java/lab/kafka/Main.java`
+
+## See also
+
+- [Back to the repository overview](../README.md)
